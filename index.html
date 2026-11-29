@@ -1,0 +1,582 @@
+<!-- test -->
+  line2<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#030304">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>PRIME — Питание</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#f4f4f5;--dim:rgba(255,255,255,.56);--mute:rgba(255,255,255,.36);--faint:rgba(255,255,255,.12);--line:rgba(255,255,255,.08)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{background:#030304}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#141418 0%,#070708 45%,#020203 100%) fixed;color:var(--ink);font:15px/1.45 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0;text-align:inherit}
+.app{max-width:760px;margin:0 auto;padding:0 16px calc(110px + env(safe-area-inset-bottom))}
+
+.glitch{position:relative;display:inline-block;font-family:Syncopate,sans-serif;font-weight:700;color:#fff;white-space:nowrap;text-shadow:0 0 16px rgba(255,255,255,.35);padding-left:var(--ls);letter-spacing:var(--ls)}
+.glitch::before,.glitch::after{content:attr(data-text);position:absolute;inset:0;padding-left:var(--ls);color:#fff;pointer-events:none}
+.glitch::before{clip-path:inset(22% 0 60% 0);transform:translateX(-.12em);opacity:.55;animation:g1 5s infinite steps(1)}
+.glitch::after{clip-path:inset(66% 0 12% 0);transform:translateX(.14em);opacity:.45;animation:g2 6.5s infinite steps(1)}
+@keyframes g1{0%,90%,100%{transform:translateX(-.12em);clip-path:inset(22% 0 60% 0)}92%{transform:translateX(-.4em);clip-path:inset(42% 0 38% 0)}95%{transform:translateX(.25em);clip-path:inset(8% 0 80% 0)}}
+@keyframes g2{0%,86%,100%{transform:translateX(.14em);clip-path:inset(66% 0 12% 0)}88%{transform:translateX(.45em);clip-path:inset(54% 0 30% 0)}91%{transform:translateX(-.2em);clip-path:inset(80% 0 4% 0)}}
+
+.top{text-align:center;padding:calc(26px + env(safe-area-inset-top)) 0 18px}
+.logo{--ls:.6em;font-size:clamp(28px,6vw,44px)}
+.ttl{margin:10px 0 0;color:var(--dim);font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+.foot{text-align:center;padding:44px 0 8px}
+.tagline{--ls:.42em;font-size:clamp(12px,2.6vw,18px)}
+
+.fade>*{animation:in .35s ease-out both}
+.fade>*:nth-child(2){animation-delay:.04s}.fade>*:nth-child(3){animation-delay:.08s}.fade>*:nth-child(n+4){animation-delay:.12s}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+
+.card{border:1px solid var(--faint);border-radius:20px;background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.01));padding:16px 18px}
+.stack>*+*{margin-top:10px}
+.sh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:26px 2px 10px}
+.sh h3{margin:0;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);font-weight:800}
+.mute{color:var(--dim);font-size:13px}
+.hint{color:var(--dim);font-size:13px;margin:8px 0 0}
+.empty{color:var(--mute);font-size:13.5px;margin:4px 0}
+.ch{margin:0 0 14px;font-size:17px;font-weight:800}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:44px;padding:0 16px;border-radius:14px;border:1px solid var(--faint);font-weight:700;font-size:14px;white-space:nowrap;transition:transform .12s,background .2s,opacity .2s}
+.btn:active{transform:scale(.97)}
+.btn.sm{height:36px;padding:0 13px;font-size:13px;border-radius:12px}
+.btn.pri{background:#fff;color:#000;border-color:#fff}
+.btn.ghost{border-color:var(--line);color:var(--dim)}
+.btn.danger{color:#ff9a9a;border-color:rgba(255,120,120,.28)}
+.btn.wide{width:100%}
+.row{display:flex;gap:8px}
+.row>.btn{flex:1}
+
+/* week */
+.strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-bottom:12px}
+.chip{border:1px solid var(--line);border-radius:14px;padding:8px 0 9px;text-align:center;transition:background .2s,border-color .2s}
+.chip b{display:block;font-size:13px;font-weight:800}
+.chip small{display:block;font-size:10.5px;color:var(--mute);font-variant-numeric:tabular-nums;margin-top:1px;font-weight:600}
+.chip i{display:block;height:3px;margin:6px 9px 0;border-radius:2px;background:var(--faint);overflow:hidden}
+.chip i em{display:block;height:100%;background:#fff}
+.chip.today:not(.on){border-color:rgba(255,255,255,.42)}
+.chip.on{background:#fff;color:#000;border-color:#fff;box-shadow:0 0 24px rgba(255,255,255,.18)}
+.chip.on small{color:rgba(0,0,0,.55)}.chip.on i{background:rgba(0,0,0,.15)}.chip.on i em{background:#000}
+.dn{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
+.dn b{font-size:20px;font-weight:800}
+.sum{display:grid;grid-template-columns:118px minmax(0,1fr);gap:18px;align-items:center}
+.ring{position:relative;width:118px;height:118px}
+.ring svg{transform:rotate(-90deg);display:block}
+.ring .c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .c b{font-size:24px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1}
+.ring .c small{font-size:11px;color:var(--dim);margin-top:5px}
+.mac{display:grid;gap:11px}
+.mb{display:flex;justify-content:space-between;flex-wrap:wrap;font-size:13px;gap:4px 8px}
+.mb span{color:var(--dim)}
+.mb b{font-variant-numeric:tabular-nums;font-weight:700}
+.mb b small{color:var(--mute);font-weight:600}
+.mb i{flex-basis:100%;display:block;height:4px;border-radius:2px;background:var(--faint);overflow:hidden}
+.mb i em{display:block;height:100%;background:#fff;border-radius:2px;transition:width .5s}
+.status{margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:13px;color:var(--dim);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.status b{color:#fff}
+.meal h4{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 4px;font-size:16px;font-weight:800}
+.meal h4 small{font-size:13px;color:var(--dim);font-weight:600;font-variant-numeric:tabular-nums}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;width:100%;padding:11px 0;border-top:1px solid var(--line)}
+.it .nm{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.it .sb{grid-column:1;font-size:12.5px;color:var(--dim)}
+.it .kc{grid-row:1/3;grid-column:2;align-self:center;text-align:right;font-variant-numeric:tabular-nums;font-weight:800}
+.it .kc small{display:block;font-size:10.5px;color:var(--mute);font-weight:600}
+.add{display:flex;align-items:center;gap:9px;width:100%;margin-top:4px;padding:10px 0 2px;color:var(--dim);font-weight:700;font-size:14px}
+.add::before{content:'+';display:grid;place-items:center;width:24px;height:24px;border:1px solid var(--faint);border-radius:50%;font-size:16px;line-height:1;color:#fff}
+
+/* cook */
+details.pl{border-top:1px solid var(--line)}
+details.pl:first-child{border-top:0}
+details.pl summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;cursor:pointer}
+details.pl summary::-webkit-details-marker{display:none}
+details.pl summary b{display:block;font-size:15px}
+details.pl summary small{display:block;color:var(--dim);font-size:12.5px}
+.chev{width:9px;height:9px;border-right:1.5px solid var(--dim);border-bottom:1.5px solid var(--dim);transform:rotate(45deg);transition:transform .25s;flex:none;margin-right:4px}
+details[open] .chev{transform:rotate(225deg)}
+.pb{padding:0 0 12px}
+.ing{display:flex;justify-content:space-between;gap:12px;font-size:14px;padding:6px 0;color:rgba(255,255,255,.82)}
+.ing b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.note{margin:8px 0 0;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.04);color:var(--dim);font-size:13px;white-space:pre-wrap}
+.dc{display:block;width:100%}
+.dc .t{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.dc .t b{font-size:16px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+.tag{font-size:12px;padding:4px 9px;border-radius:999px;border:1px solid var(--line);color:var(--dim);font-variant-numeric:tabular-nums;font-weight:600}
+.tag.w{background:#fff;color:#000;border-color:#fff;font-weight:800}
+
+/* shop */
+.shd{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.shd .big{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1}
+.shd small{color:var(--dim);font-size:13px}
+.prog{height:4px;background:var(--faint);border-radius:2px;overflow:hidden;margin:14px 0 4px}
+.prog em{display:block;height:100%;background:#fff;transition:width .4s;box-shadow:0 0 8px rgba(255,255,255,.5)}
+.gh{font-size:11.5px;text-transform:uppercase;letter-spacing:.12em;color:var(--mute);margin:18px 0 0;font-weight:800}
+.chk{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;padding:11px 0;border-top:1px solid var(--line)}
+.gh+.chk{border-top:0}
+.bx{width:22px;height:22px;border-radius:7px;border:1.5px solid rgba(255,255,255,.35);display:grid;place-items:center;transition:background .2s,border-color .2s}
+.done .bx{background:#fff;border-color:#fff}
+.done .bx::after{content:'';width:10px;height:5px;border-left:2px solid #000;border-bottom:2px solid #000;transform:translateY(-1px) rotate(-45deg)}
+.chk .nm{font-weight:700;transition:color .2s}
+.chk small{display:block;color:var(--mute);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chk .q{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.done .nm{text-decoration:line-through;color:var(--mute)}
+.done .q{color:var(--mute)}
+.chk.ex{grid-template-columns:24px minmax(0,1fr) auto}
+.addx{display:flex;gap:8px;margin-bottom:6px}
+.addx .btn{width:46px;padding:0;font-size:20px;height:46px}
+
+/* products */
+.srch{display:flex;gap:8px}
+.srch .in{flex:1}
+.pr{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;padding:12px 0;border-top:1px solid var(--line)}
+.list .pr:first-child{border-top:0}
+.pr b{font-weight:700}
+.pr small{display:block;color:var(--dim);font-size:12.5px}
+.pr .k{font-variant-numeric:tabular-nums;color:var(--dim);font-size:13px;white-space:nowrap;font-weight:600}
+.list{padding-top:6px;padding-bottom:6px}
+
+/* forms */
+.f{display:block;margin-bottom:14px}
+.f>span{display:block;font-size:12px;color:var(--dim);margin:0 0 6px 2px;font-weight:700}
+.in{width:100%;height:46px;border-radius:14px;border:1px solid var(--faint);background:rgba(255,255,255,.04);padding:0 14px;font-size:16px;outline:none;transition:border-color .2s}
+.in:focus{border-color:rgba(255,255,255,.55)}
+.in::placeholder{color:var(--mute)}
+textarea.in{height:auto;min-height:84px;padding:12px 14px;resize:vertical;line-height:1.45}
+select.in{appearance:none;-webkit-appearance:none;padding-right:34px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23999' stroke-width='1.6'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center}
+select.in option,select.in optgroup{background:#111;color:#fff}
+input[type=number]::-webkit-inner-spin-button{display:none}
+input[type=number]{-moz-appearance:textfield}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.g2 .f,.g3 .f,.g4 .f{margin-bottom:0}
+.seg{display:flex;padding:4px;border:1px solid var(--faint);border-radius:14px;gap:4px;margin-bottom:14px}
+.seg button{flex:1;height:36px;border-radius:10px;font-weight:700;font-size:14px;color:var(--dim);text-align:center;transition:background .2s,color .2s}
+.seg button.on{background:#fff;color:#000}
+
+/* sheet */
+.sheet{position:fixed;inset:0;z-index:50;pointer-events:none}
+.sheet .bd{position:absolute;inset:0;background:rgba(0,0,0,.62);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);opacity:0;transition:opacity .25s}
+.sheet .pn{position:absolute;left:0;right:0;bottom:0;margin:0 auto;max-width:620px;max-height:90vh;overflow:auto;overscroll-behavior:contain;background:#0c0c0f;border:1px solid var(--faint);border-bottom:0;border-radius:26px 26px 0 0;padding:10px 18px calc(22px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .34s cubic-bezier(.2,.8,.2,1);box-shadow:0 -20px 60px rgba(0,0,0,.6)}
+.sheet.open{pointer-events:auto}
+.sheet.open .bd{opacity:1}
+.sheet.open .pn{transform:none}
+.grab{width:40px;height:4px;border-radius:2px;background:var(--faint);margin:0 auto 14px}
+.pn h3{margin:0 0 14px;font-size:20px;font-weight:800;line-height:1.2}
+.pk{max-height:48vh;overflow:auto;margin-top:6px}
+.pk .pr:first-child{border-top:0}
+.step{display:grid;grid-template-columns:52px minmax(0,1fr) 52px;gap:8px;align-items:center;margin:4px 0 10px}
+.step>button{height:52px;border-radius:16px;border:1px solid var(--faint);font-size:22px;text-align:center}
+.step>button:active{background:rgba(255,255,255,.08)}
+.step .v{position:relative}
+.step input{width:100%;height:52px;text-align:center;font-size:24px;font-weight:800;border-radius:16px;border:1px solid var(--faint);background:rgba(255,255,255,.04);outline:none;padding:0 44px;font-variant-numeric:tabular-nums}
+.step .u{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--dim);font-size:13px;font-weight:600}
+.step.sm>button,.step.sm input{height:46px;font-size:19px}
+.quick{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.quick button{padding:7px 13px;border-radius:999px;border:1px solid var(--line);font-size:13px;color:var(--dim);font-weight:700}
+.prev{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:4px 0 14px}
+.prev div{border:1px solid var(--line);border-radius:14px;padding:10px 0;text-align:center}
+.prev b{display:block;font-size:17px;font-variant-numeric:tabular-nums;font-weight:800}
+.prev small{font-size:11px;color:var(--dim)}
+.ir{display:grid;grid-template-columns:minmax(0,1fr) 96px 34px;gap:8px;align-items:center;margin-bottom:8px}
+.ir .amt{position:relative}
+.ir .amt input{padding:0 30px 0 10px;text-align:right}
+.ir .amt span{position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:12px;color:var(--dim)}
+.x{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);color:var(--dim);font-size:18px;line-height:1;text-align:center}
+.d7{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.d7 button{height:46px;border:1px solid var(--faint);border-radius:14px;font-weight:700;text-align:center;transition:background .2s,color .2s}
+.d7 button.on{background:#fff;color:#000;border-color:#fff}
+
+/* nav */
+.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:min(520px,calc(100% - 20px));padding:6px;gap:2px;border-radius:24px;background:rgba(16,16,20,.74);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);border:1px solid var(--faint);box-shadow:0 12px 40px rgba(0,0,0,.55)}
+.nav button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 0 6px;border-radius:18px;color:var(--mute);font-size:10.5px;font-weight:700;transition:background .25s,color .25s}
+.nav svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.nav button.on{color:#000;background:#fff}
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,12px);z-index:60;background:#fff;color:#000;font-weight:700;font-size:14px;padding:10px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;box-shadow:0 8px 30px rgba(0,0,0,.5);white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media(max-width:380px){.sum{grid-template-columns:104px minmax(0,1fr);gap:14px}.ring,.ring svg{width:104px;height:104px}.ring .c b{font-size:21px}.chip b{font-size:12px}.chip small{font-size:9.5px}.g4{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){.glitch::before,.glitch::after,.fade>*{animation:none}}
+</style>
+</head>
+<body>
+<div class="app">
+ <header class="top">
+  <h1 style="margin:0"><span class="glitch logo" data-text="PRIME">PRIME</span></h1>
+  <p class="ttl" id="ttl"></p>
+ </header>
+ <main id="view"></main>
+ <footer class="foot"><span class="glitch tagline" data-text="TRUST THE PROCESS">TRUST THE PROCESS</span></footer>
+</div>
+<nav class="nav" id="nav"></nav>
+<div class="sheet" id="sheet"></div>
+<div class="toast" id="toast"></div>
+<input type="file" id="imp" accept="application/json,.json" hidden>
+
+<script>
+(()=>{
+const KEY='prime-food-v1';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,10);
+const num=v=>{const n=parseFloat(String(v).replace(',','.'));return isFinite(n)?n:0};
+const nf=n=>Math.round(n).toLocaleString('ru-RU');
+const r1=n=>(Math.round(n*10)/10).toLocaleString('ru-RU');
+const DAYS=['Понедельник','Вторник','Среда','Четверг','Пятница','Суббота','Воскресенье'];
+const DS=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
+const MEALS=[['b','Завтрак'],['l','Обед'],['d','Ужин'],['s','Перекусы']];
+const CATS=['Мясо и рыба','Яйца и молочное','Крупы и хлеб','Овощи','Фрукты','Жиры и орехи','Другое'];
+const UL={g:'г',ml:'мл',pc:'шт'};
+const ACT=[[1.2,'Минимальная, без тренировок'],[1.375,'Лёгкая: 1–3 тренировки'],[1.55,'Средняя: 3–5 тренировок'],[1.725,'Высокая: 6–7 тренировок']];
+const GOAL=[[0.85,'Сушка'],[1,'Поддержка'],[1.1,'Набор']];
+const todayIdx=()=>(new Date().getDay()+6)%7;
+const emptyDay=()=>({b:[],l:[],d:[],s:[]});
+
+function calcTargets(pr){
+ const bmr=10*pr.w+6.25*pr.h-5*pr.a+5;
+ const kcal=Math.round(bmr*pr.act*pr.goal/10)*10;
+ const p=Math.round(2*pr.w),f=Math.round(.9*pr.w);
+ return {kcal,p,f,c:Math.max(0,Math.round((kcal-4*p-9*f)/4))};
+}
+
+function seed(){
+ const P=[
+  ['chk','Куриная грудка',0,113,23.6,1.9,.4],['thigh','Куриное бедро без кожи',0,121,19.7,4.1,0],['turk','Филе индейки',0,115,23,2,0],
+  ['mince','Говяжий фарш 15%',0,215,18,15,0],['beef','Говядина постная',0,158,22,7.5,0],['poll','Минтай',0,72,15.9,.9,0],
+  ['salm','Лосось',0,208,20,13,0],['tuna','Тунец в собственном соку',0,116,26,1,0],
+  ['egg','Яйцо куриное',1,157,12.7,11.5,.7,'pc',55],['cot','Творог 5%',1,121,17.2,5,1.8],['milk','Молоко 2,5%',1,52,2.8,2.5,4.7,'ml'],
+  ['kef','Кефир 1%',1,40,3,1,4,'ml'],['yog','Греческий йогурт 2%',1,66,9,2,4],['chs','Сыр твёрдый',1,360,24,29,0],
+  ['rice','Рис белый (сухой)',2,344,6.7,.7,78.9],['buck','Гречка (сухая)',2,308,12.6,3.3,57.1],['oat','Овсяные хлопья',2,352,12.3,6.1,59.5],
+  ['past','Макароны (сухие)',2,344,11,1.3,71],['bread','Хлеб цельнозерновой',2,247,13,3.4,41],['pot','Картофель',2,77,2,.4,16.3],
+  ['broc','Брокколи',3,34,2.8,.4,7],['cuc','Огурец',3,15,.7,.1,3.6],['tom','Помидор',3,18,.9,.2,3.9],['veg','Овощная смесь (замор.)',3,50,2.5,.3,9],
+  ['ban','Банан',4,89,1.1,.3,22.8,'pc',120],['appl','Яблоко',4,52,.3,.2,13.8,'pc',180],
+  ['oil','Масло оливковое',5,884,0,100,0],['pb','Арахисовая паста',5,588,25,50,20],['nut','Грецкий орех',5,654,15.2,65.2,13.7],
+  ['whey','Протеин сывороточный',6,380,75,5,8],['honey','Мёд',6,304,.3,0,82]
+ ];
+ const products=P.map(a=>({id:a[0],name:a[1],cat:CATS[a[2]],kcal:a[3],p:a[4],f:a[5],c:a[6],unit:a[7]||'g',pw:a[8]||0}));
+ const dishes=[
+  {id:'d1',name:'Курица с рисом и брокколи',servings:4,items:[{pid:'chk',a:800},{pid:'rice',a:320},{pid:'broc',a:400},{pid:'oil',a:20}],note:'Рис отварить. Грудку запечь 25 мин при 200°. Брокколи на пару 5 мин. Разложить на 4 контейнера.'},
+  {id:'d2',name:'Овсянка с бананом',servings:1,items:[{pid:'oat',a:80},{pid:'milk',a:200},{pid:'ban',a:1},{pid:'pb',a:15}],note:''},
+  {id:'d3',name:'Гречка с фаршем',servings:4,items:[{pid:'buck',a:300},{pid:'mince',a:600},{pid:'veg',a:400}],note:''},
+  {id:'d4',name:'Омлет с сыром',servings:1,items:[{pid:'egg',a:4},{pid:'milk',a:50},{pid:'chs',a:20}],note:''}
+ ];
+ const menu=DAYS.map(()=>({b:[{id:uid(),t:'d',r:'d2',q:1}],l:[{id:uid(),t:'d',r:'d1',q:1}],d:[{id:uid(),t:'d',r:'d3',q:1}],s:[{id:uid(),t:'p',r:'cot',q:200}]}));
+ const profile={w:70,h:180,a:19,act:1.55,goal:1.1};
+ return {v:1,profile,targets:calcTargets(profile),products,dishes,menu,extras:[],bought:{}};
+}
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(valid(s))return s}catch(e){}return seed()}
+function valid(s){return s&&s.v===1&&Array.isArray(s.products)&&Array.isArray(s.dishes)&&Array.isArray(s.menu)&&s.menu.length===7}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+
+let S=load();
+let tab='week';try{tab=localStorage.getItem(KEY+'-tab')||'week'}catch(e){}
+let cur=todayIdx(),pq='';
+
+/* ---------- расчёты ---------- */
+const prod=id=>S.products.find(p=>p.id===id);
+const dish=id=>S.dishes.find(d=>d.id===id);
+const catOf=p=>CATS.includes(p.cat)?p.cat:'Другое';
+const Z=()=>({k:0,p:0,f:0,c:0});
+const add=(x,y)=>({k:x.k+y.k,p:x.p+y.p,f:x.f+y.f,c:x.c+y.c});
+const scale=(x,n)=>({k:x.k*n,p:x.p*n,f:x.f*n,c:x.c*n});
+const grams=(p,a)=>p.unit==='pc'?a*(p.pw||0):a;
+const macroP=(p,a)=>scale({k:p.kcal,p:p.p,f:p.f,c:p.c},grams(p,a)/100);
+const dishTotal=d=>d.items.reduce((s,i)=>{const p=prod(i.pid);return p?add(s,macroP(p,i.a)):s},Z());
+const dishWeight=d=>d.items.reduce((s,i)=>{const p=prod(i.pid);return p?s+grams(p,i.a):s},0);
+const dishPortion=d=>scale(dishTotal(d),1/(d.servings||1));
+function itemMacro(it){if(it.t==='d'){const d=dish(it.r);return d?scale(dishPortion(d),it.q):Z()}const p=prod(it.r);return p?macroP(p,it.q):Z()}
+const mealMacro=l=>l.reduce((a,it)=>add(a,itemMacro(it)),Z());
+const dayMacro=i=>MEALS.reduce((s,[k])=>add(s,mealMacro(S.menu[i][k])),Z());
+function eachItem(fn){S.menu.forEach(day=>MEALS.forEach(([k])=>day[k].forEach(fn)))}
+function weekPortions(){const m={};eachItem(it=>{if(it.t==='d')m[it.r]=(m[it.r]||0)+it.q});return m}
+function needs(){
+ const m={};
+ const put=(pid,a,src)=>{if(!prod(pid)||!(a>0))return;(m[pid]||(m[pid]={a:0,src:[]}));m[pid].a+=a;if(!m[pid].src.includes(src))m[pid].src.push(src)};
+ eachItem(it=>{if(it.t==='d'){const d=dish(it.r);if(d)d.items.forEach(i=>put(i.pid,i.a*it.q/(d.servings||1),d.name))}else put(it.r,it.q,'отдельно')});
+ return m;
+}
+function fmtAmt(p,a,shop){
+ if(p.unit==='pc')return (shop?Math.ceil(a-1e-9):r1(a))+' шт';
+ const v=shop?Math.ceil(a/10-1e-9)*10:a;
+ return v>=1000?r1(v/1000)+(p.unit==='ml'?' л':' кг'):nf(v)+' '+UL[p.unit];
+}
+function por(n){
+ if(!Number.isInteger(n))return r1(n)+' порц.';
+ const a=n%10,b=n%100;
+ return n+' '+(a===1&&b!==11?'порция':a>=2&&a<=4&&(b<12||b>14)?'порции':'порций');
+}
+const macroTiles=m=>[['ккал',m.k],['белки',m.p],['жиры',m.f],['углев.',m.c]].map(([l,v])=>`<div><b>${nf(v)}</b><small>${l}</small></div>`).join('');
+
+/* ---------- экраны ---------- */
+const TITLES={week:'Меню на неделю',cook:'Готовка на неделю',shop:'Покупки на неделю',prod:'Продукты · КБЖУ на 100 г',goal:'Цели и данные'};
+const V={};
+
+V.week=()=>{
+ const tg=S.targets,t=todayIdx(),dm=DAYS.map((_,i)=>dayMacro(i)),m=dm[cur];
+ const strip=DS.map((d,i)=>`<button class="chip${i===cur?' on':''}${i===t?' today':''}" data-a="day" data-i="${i}"><b>${d}</b><small>${dm[i].k?nf(dm[i].k):'—'}</small><i><em style="width:${tg.kcal?Math.min(100,dm[i].k/tg.kcal*100):0}%"></em></i></button>`).join('');
+ const R=51,C=2*Math.PI*R,pct=tg.kcal?Math.min(1,m.k/tg.kcal):0;
+ const ring=`<div class="ring"><svg viewBox="0 0 118 118" width="100%" height="100%"><circle cx="59" cy="59" r="${R}" stroke="rgba(255,255,255,.1)" stroke-width="8" fill="none"/><circle cx="59" cy="59" r="${R}" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round" stroke-dasharray="${C.toFixed(2)}" stroke-dashoffset="${(C*(1-pct)).toFixed(2)}" style="transition:stroke-dashoffset .6s;filter:drop-shadow(0 0 6px rgba(255,255,255,.45))"/></svg><div class="c"><b>${nf(m.k)}</b><small>из ${nf(tg.kcal)} ккал</small></div></div>`;
+ const bar=(l,v,g)=>`<div class="mb"><span>${l}</span><b>${nf(v)} <small>/ ${nf(g)} г</small></b><i><em style="width:${g?Math.min(100,v/g*100):0}%"></em></i></div>`;
+ const left=tg.kcal-m.k,pl=tg.p-m.p;
+ const meals=MEALS.map(([k,n])=>{
+  const l=S.menu[cur][k],mk=mealMacro(l);
+  return `<section class="card meal"><h4>${n}<small>${l.length?nf(mk.k)+' ккал':''}</small></h4>${l.map((it,j)=>itemRow(it,k,j)).join('')||'<p class="empty">Пока пусто</p>'}<button class="add" data-a="addItem" data-m="${k}">Добавить</button></section>`;
+ }).join('');
+ return `<div class="strip">${strip}</div>
+ <section class="card"><div class="dn"><b>${DAYS[cur]}</b><span class="mute">${cur===t?'сегодня':''}</span></div>
+ <div class="sum">${ring}<div class="mac">${bar('Белки',m.p,tg.p)}${bar('Жиры',m.f,tg.f)}${bar('Углеводы',m.c,tg.c)}</div></div>
+ <p class="status"><span>${left>=0?`Осталось <b>${nf(left)}</b> ккал`:`Перебор <b>${nf(-left)}</b> ккал`}</span><span>${pl>0?`белка добрать <b>${nf(pl)} г</b>`:'белок закрыт ✓'}</span></p></section>
+ <div class="stack" style="margin-top:10px">${meals}</div>
+ <div class="row" style="margin-top:14px"><button class="btn" data-a="copyDay">Скопировать день</button><button class="btn ghost" data-a="clearDay">Очистить день</button></div>`;
+};
+function itemRow(it,k,j){
+ const m=itemMacro(it);let name,sub;
+ if(it.t==='d'){const d=dish(it.r);name=d?d.name:'—';sub=por(it.q)}else{const p=prod(it.r);name=p?p.name:'—';sub=p?fmtAmt(p,it.q):''}
+ return `<button class="it" data-a="editItem" data-m="${k}" data-j="${j}"><span class="nm">${esc(name)}</span><span class="sb">${sub} · Б ${nf(m.p)} · Ж ${nf(m.f)} · У ${nf(m.c)}</span><span class="kc">${nf(m.k)}<small>ккал</small></span></button>`;
+}
+
+V.cook=()=>{
+ const wp=weekPortions(),plan=S.dishes.filter(d=>wp[d.id]);
+ const planHTML=plan.map(d=>{
+  const n=wp[d.id],k=n/(d.servings||1);
+  return `<details class="pl"><summary><span><b>${esc(d.name)}</b><small>${por(n)} на неделю${(d.servings||1)>1?` · рецепт × ${r1(k)}`:''}</small></span><span class="chev"></span></summary><div class="pb">${d.items.map(i=>{const p=prod(i.pid);return p?`<div class="ing"><span>${esc(p.name)}</span><b>${fmtAmt(p,i.a*k)}</b></div>`:''}).join('')}${d.note?`<p class="note">${esc(d.note)}</p>`:''}</div></details>`;
+ }).join('')||'<p class="empty">Добавь блюда в меню недели — здесь появится, что и в каком количестве готовить.</p>';
+ const list=S.dishes.map(d=>{const m=dishPortion(d);return `<button class="card dc" data-a="editDish" data-id="${d.id}"><div class="t"><b>${esc(d.name)}</b><span class="mute">${nf(m.k)} ккал / порция</span></div><div class="tags"><span class="tag">Б ${nf(m.p)}</span><span class="tag">Ж ${nf(m.f)}</span><span class="tag">У ${nf(m.c)}</span><span class="tag">рецепт на ${por(d.servings||1)}</span>${wp[d.id]?`<span class="tag w">${por(wp[d.id])} в меню</span>`:''}</div></button>`}).join('');
+ return `<div class="sh" style="margin-top:0"><h3>Что готовлю</h3><span class="mute">нажми, чтобы раскрыть</span></div><section class="card">${planHTML}</section>
+ <div class="sh"><h3>Мои блюда</h3><button class="btn sm pri" data-a="newDish">+ Блюдо</button></div><div class="stack">${list||'<p class="empty">Блюд пока нет</p>'}</div>`;
+};
+
+V.shop=()=>{
+ const n=needs(),ids=Object.keys(n);
+ const total=ids.length+S.extras.length,done=ids.filter(id=>S.bought[id]).length+S.extras.filter(e=>e.done).length;
+ const groups=CATS.map(c=>[c,ids.filter(id=>catOf(prod(id))===c).sort((a,b)=>prod(a).name.localeCompare(prod(b).name,'ru'))]).filter(g=>g[1].length);
+ const rows=groups.map(([c,l])=>`<div class="gh">${c}</div>`+l.map(id=>{const p=prod(id);return `<button class="chk${S.bought[id]?' done':''}" data-a="buy" data-id="${id}"><span class="bx"></span><span><span class="nm">${esc(p.name)}</span><small>${esc(n[id].src.join(', '))}</small></span><span class="q">${fmtAmt(p,n[id].a,true)}</span></button>`}).join('')).join('');
+ const ex=S.extras.map(e=>`<div class="chk ex${e.done?' done':''}"><button class="bx" data-a="exDone" data-id="${e.id}" aria-label="Отметить"></button><button class="nm" data-a="exDone" data-id="${e.id}" style="text-align:left">${esc(e.t)}</button><button class="x" data-a="exDel" data-id="${e.id}" aria-label="Удалить">×</button></div>`).join('');
+ return `<section class="card"><div class="shd"><div><span class="big">${done}<span style="color:var(--mute)">/${total}</span></span><br><small>куплено</small></div><div class="row"><button class="btn sm" data-a="copyList">Скопировать</button><button class="btn sm ghost" data-a="resetBuy">Сбросить</button></div></div><div class="prog"><em style="width:${total?done/total*100:0}%"></em></div>
+ ${rows||'<p class="empty" style="margin-top:14px">Список собирается сам из меню недели и рецептов.</p>'}</section>
+ <div class="sh"><h3>Дополнительно</h3></div><section class="card"><form class="addx" data-f="extra"><input class="in" name="t" placeholder="Например: соль, специи, кофе" autocomplete="off" enterkeyhint="done"><button class="btn pri" type="submit" aria-label="Добавить">+</button></form>${ex}</section>`;
+};
+
+V.prod=()=>`<div class="srch"><input class="in" id="pq" placeholder="Поиск продукта" value="${esc(pq)}" autocomplete="off" type="search"><button class="btn pri" data-a="newProd">+ Продукт</button></div><div id="plist">${prodList()}</div>`;
+function prodList(){
+ const s=pq.trim().toLowerCase(),f=S.products.filter(p=>p.name.toLowerCase().includes(s));
+ const g=CATS.map(c=>[c,f.filter(p=>catOf(p)===c)]).filter(x=>x[1].length);
+ return g.map(([c,ps])=>`<div class="sh"><h3>${c}</h3><span class="mute">${ps.length}</span></div><section class="card list">${ps.map(p=>`<button class="pr" data-a="editProd" data-id="${p.id}"><span><b>${esc(p.name)}</b><small>Б ${r1(p.p)} · Ж ${r1(p.f)} · У ${r1(p.c)}${p.unit==='pc'?` · 1 шт ≈ ${nf(p.pw)} г`:''}</small></span><span class="k">${nf(p.kcal)} ккал</span></button>`).join('')}</section>`).join('')||'<p class="empty" style="margin-top:16px">Ничего не найдено</p>';
+}
+
+V.goal=()=>{
+ const t=S.targets,pr=S.profile;
+ const fld=(k,l,u)=>`<label class="f"><span>${l}, ${u}</span><input class="in" type="number" inputmode="numeric" data-tg="${k}" value="${t[k]}"></label>`;
+ const pf=(k,l)=>`<label class="f"><span>${l}</span><input class="in" type="number" inputmode="decimal" data-pf="${k}" value="${pr[k]}"></label>`;
+ return `<section class="card"><h4 class="ch">Цели на день</h4><div class="g2">${fld('kcal','Калории','ккал')}${fld('p','Белки','г')}${fld('f','Жиры','г')}${fld('c','Углеводы','г')}</div><p class="hint" id="kh">${khint()}</p></section>
+ <section class="card" style="margin-top:10px"><h4 class="ch">Рассчитать по параметрам</h4><div class="g3">${pf('w','Вес, кг')}${pf('h','Рост, см')}${pf('a','Возраст')}</div>
+ <label class="f" style="margin-top:14px"><span>Активность</span><select class="in" data-pf="act">${ACT.map(([v,l])=>`<option value="${v}"${v===pr.act?' selected':''}>${l}</option>`).join('')}</select></label>
+ <div class="seg">${GOAL.map(([v,l])=>`<button data-a="goal" data-v="${v}" class="${v===pr.goal?'on':''}">${l}</button>`).join('')}</div>
+ <button class="btn pri wide" data-a="calc">Рассчитать и применить</button><p class="hint">Формула Миффлина — Сан Жеора. Белок 2 г/кг, жиры 0,9 г/кг, остальное — углеводы. Это стартовая точка: смотри на вес раз в неделю и корректируй на 150–200 ккал.</p></section>
+ <section class="card" style="margin-top:10px"><h4 class="ch">Данные</h4><p class="hint" style="margin:-6px 0 12px">Всё хранится в этом браузере. Сделай экспорт, чтобы перенести на другое устройство.</p>
+ <div class="row"><button class="btn" data-a="export">Экспорт</button><button class="btn" data-a="import">Импорт</button></div>
+ <div class="row" style="margin-top:8px"><button class="btn ghost" data-a="clearWeek">Очистить неделю</button><button class="btn danger" data-a="resetAll">Сбросить всё</button></div></section>`;
+};
+function khint(){const t=S.targets,k=4*t.p+9*t.f+4*t.c,d=Math.round(k-t.kcal);return `По БЖУ выходит ${nf(k)} ккал${Math.abs(d)>50?` — на ${nf(Math.abs(d))} ${d>0?'больше':'меньше'} цели`:' ✓'}`}
+
+/* ---------- рендер ---------- */
+const ICONS={
+ week:'<rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+ cook:'<path d="M4 11h16v3.5a5.5 5.5 0 0 1-5.5 5.5h-5A5.5 5.5 0 0 1 4 14.5V11Z"/><path d="M2 11h2M20 11h2M9.5 7.5c0-1.6 1-1.6 1-3.2M14 7.5c0-1.6 1-1.6 1-3.2"/>',
+ shop:'<path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8Z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/>',
+ prod:'<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/>',
+ goal:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8"/>'
+};
+const NAV=[['week','Неделя'],['cook','Готовка'],['shop','Покупки'],['prod','Продукты'],['goal','Цели']];
+function render(anim){
+ if(!V[tab])tab='week';
+ const v=$('#view');v.innerHTML=V[tab]();
+ $('#ttl').textContent=TITLES[tab];
+ $('#nav').innerHTML=NAV.map(([k,l])=>`<button data-a="tab" data-t="${k}" class="${k===tab?'on':''}" aria-label="${l}"><svg viewBox="0 0 24 24">${ICONS[k]}</svg>${l}</button>`).join('');
+ if(anim){v.classList.remove('fade');void v.offsetWidth;v.classList.add('fade')}
+ if(tab==='prod'){const i=$('#pq');i.oninput=()=>{pq=i.value;$('#plist').innerHTML=prodList()}}
+}
+const commit=()=>{save();render()};
+let tt;function toast(s){const t=$('#toast');t.textContent=s;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1800)}
+
+/* ---------- шторки ---------- */
+const sh=$('#sheet');
+function openSheet(title,body,mount){
+ const was=sh.classList.contains('open');
+ sh.innerHTML=`<div class="bd" data-a="close"></div><div class="pn" role="dialog" aria-modal="true"><div class="grab"></div><h3>${title}</h3>${body}</div>`;
+ const pn=sh.querySelector('.pn');if(mount)mount(pn);
+ if(!was){void pn.offsetHeight;sh.classList.add('open');document.body.style.overflow='hidden'}
+}
+function closeSheet(){sh.classList.remove('open');document.body.style.overflow='';setTimeout(()=>{if(!sh.classList.contains('open'))sh.innerHTML=''},360)}
+function sure(b){if(b.dataset.sure)return true;b.dataset.sure=1;b.textContent='Точно удалить?';return false}
+
+function confirmSheet(title,text,label,fn){
+ openSheet(title,`<p class="hint" style="margin:-6px 0 18px">${text}</p><div class="row"><button class="btn ghost" data-a="close">Отмена</button><button class="btn danger" data-ok>${label}</button></div>`,pn=>{pn.onclick=e=>{if(e.target.closest('[data-ok]')){fn();closeSheet()}}});
+}
+
+function pickSheet(meal){
+ let mode='d',q='';
+ const list=()=>{
+  const s=q.trim().toLowerCase();
+  if(mode==='d'){const ds=S.dishes.filter(d=>d.name.toLowerCase().includes(s));return ds.map(d=>{const m=dishPortion(d);return `<button class="pr" data-pick="${d.id}"><span><b>${esc(d.name)}</b><small>1 порция · Б ${nf(m.p)} · Ж ${nf(m.f)} · У ${nf(m.c)}</small></span><span class="k">${nf(m.k)} ккал</span></button>`}).join('')||'<p class="empty">Блюд нет. Создай их во вкладке «Готовка».</p>'}
+  const ps=S.products.filter(p=>p.name.toLowerCase().includes(s));
+  return ps.map(p=>`<button class="pr" data-pick="${p.id}"><span><b>${esc(p.name)}</b><small>на 100 г · Б ${r1(p.p)} · Ж ${r1(p.f)} · У ${r1(p.c)}</small></span><span class="k">${nf(p.kcal)} ккал</span></button>`).join('')||'<p class="empty">Ничего не найдено</p>';
+ };
+ const mn=MEALS.find(x=>x[0]===meal)[1];
+ openSheet(`${mn} · ${DS[cur]}`,`<div class="seg"><button data-mode="d" class="on">Блюда</button><button data-mode="p">Продукты</button></div><input class="in" id="ps" placeholder="Поиск" autocomplete="off" type="search"><div class="pk" id="pk">${list()}</div>`,pn=>{
+  pn.querySelector('#ps').oninput=e=>{q=e.target.value;pn.querySelector('#pk').innerHTML=list()};
+  pn.onclick=e=>{
+   const md=e.target.closest('[data-mode]');
+   if(md){mode=md.dataset.mode;pn.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('on',b===md));pn.querySelector('#pk').innerHTML=list();return}
+   const pk=e.target.closest('[data-pick]');
+   if(pk){const t=mode,r=pk.dataset.pick,p=t==='p'?prod(r):null;
+    qtySheet({t,r,q:t==='d'?1:p.unit==='pc'?1:100,onSave:qq=>{S.menu[cur][meal].push({id:uid(),t,r,q:qq});commit();toast('Добавлено в '+mn.toLowerCase())}})}
+  };
+ });
+}
+
+function qtySheet(o){
+ const isD=o.t==='d',ref=isD?dish(o.r):prod(o.r);if(!ref)return;
+ const unit=isD?'порц.':UL[ref.unit],step=isD?.5:ref.unit==='pc'?1:10;
+ const quick=isD?[.5,1,1.5,2]:ref.unit==='pc'?[1,2,3,4,6]:[50,100,150,200,250,300];
+ const mac=q=>isD?scale(dishPortion(ref),q):macroP(ref,q);
+ const lbl=isD?'Сколько порций':ref.unit==='pc'?`Количество, шт${ref.pw?` · 1 шт ≈ ${nf(ref.pw)} г`:''}`:`Количество, ${UL[ref.unit]}`;
+ openSheet(esc(ref.name),`<p class="hint" style="margin:-8px 0 10px">${lbl}</p>
+ <div class="step"><button data-s="-1" aria-label="Меньше">−</button><div class="v"><input id="qv" type="number" inputmode="decimal" step="any" min="0" value="${o.q}"><span class="u">${unit}</span></div><button data-s="1" aria-label="Больше">+</button></div>
+ <div class="quick">${quick.map(v=>`<button data-qv="${v}">${r1(v)}</button>`).join('')}</div>
+ <div class="prev" id="pv">${macroTiles(mac(o.q))}</div>
+ <div class="row">${o.edit?'<button class="btn danger" data-del>Удалить</button>':''}<button class="btn pri" data-ok>${o.edit?'Сохранить':'Добавить'}</button></div>`,pn=>{
+  const inp=pn.querySelector('#qv'),upd=()=>{pn.querySelector('#pv').innerHTML=macroTiles(mac(num(inp.value)))};
+  inp.oninput=upd;
+  pn.onclick=e=>{
+   const s=e.target.closest('[data-s]');if(s){inp.value=Math.max(0,Math.round((num(inp.value)+step*+s.dataset.s)*100)/100);upd();return}
+   const qv=e.target.closest('[data-qv]');if(qv){inp.value=qv.dataset.qv;upd();return}
+   if(e.target.closest('[data-ok]')){const q=num(inp.value);if(q>0){o.onSave(q);closeSheet()}else inp.focus();return}
+   const dl=e.target.closest('[data-del]');if(dl&&sure(dl)){o.onDelete();closeSheet()}
+  };
+ });
+}
+
+function copySheet(){
+ openSheet(`Скопировать ${DAYS[cur].toLowerCase()} на…`,`<div class="d7">${DS.map((d,i)=>i===cur?'':`<button data-d="${i}">${d}</button>`).join('')}<button data-all>Все дни</button></div><p class="hint" style="margin:0 0 14px">Меню выбранных дней будет заменено.</p><button class="btn pri wide" data-ok>Скопировать</button>`,pn=>{
+  pn.onclick=e=>{
+   const b=e.target.closest('[data-d]');if(b){b.classList.toggle('on');return}
+   if(e.target.closest('[data-all]')){const all=[...pn.querySelectorAll('[data-d]')],on=all.every(x=>x.classList.contains('on'));all.forEach(x=>x.classList.toggle('on',!on));return}
+   if(e.target.closest('[data-ok]')){const ds=[...pn.querySelectorAll('[data-d].on')].map(x=>+x.dataset.d);if(!ds.length){toast('Выбери дни');return}
+    ds.forEach(i=>{S.menu[i]=Object.fromEntries(MEALS.map(([k])=>[k,S.menu[cur][k].map(it=>({...it,id:uid()}))]))});commit();closeSheet();toast('Скопировано на '+ds.map(i=>DS[i]).join(', '))}
+  };
+ });
+}
+
+function dishSheet(id){
+ const src=id?dish(id):null;
+ const D=src?JSON.parse(JSON.stringify(src)):{id:uid(),name:'',servings:1,items:[],note:''};
+ const opts=sel=>(sel?'':'<option value="" selected disabled>Выбери продукт</option>')+CATS.map(c=>{const ps=S.products.filter(p=>catOf(p)===c);return ps.length?`<optgroup label="${c}">${ps.map(p=>`<option value="${p.id}"${p.id===sel?' selected':''}>${esc(p.name)}</option>`).join('')}</optgroup>`:''}).join('');
+ const rows=()=>D.items.map((i,j)=>{const p=prod(i.pid);return `<div class="ir" data-j="${j}"><select class="in" data-k="pid">${opts(p?i.pid:'')}</select><div class="amt"><input class="in" data-k="a" type="number" inputmode="decimal" step="any" min="0" value="${i.a}"><span>${p?UL[p.unit]:''}</span></div><button class="x" data-rm="${j}" aria-label="Убрать">×</button></div>`}).join('')||'<p class="empty" style="margin-bottom:6px">Добавь ингредиенты на весь рецепт</p>';
+ const tot=()=>{const t=dishTotal(D),w=dishWeight(D),n=D.servings||1;return `<div class="prev">${macroTiles(scale(t,1/n))}</div><p class="hint" style="margin:-6px 0 14px">На 1 порцию${w?` (≈ ${nf(w/n)} г сырых продуктов)`:''}. Весь рецепт: ${nf(t.k)} ккал.</p>`};
+ openSheet(src?'Блюдо':'Новое блюдо',`<label class="f"><span>Название</span><input class="in" id="dn" value="${esc(D.name)}" placeholder="Например: курица с рисом" autocomplete="off"></label>
+ <div class="f"><span>Сколько порций выходит</span><div class="step sm"><button data-sv="-1">−</button><div class="v"><input id="dsv" type="number" inputmode="numeric" min="1" step="1" value="${D.servings}"><span class="u">порц.</span></div><button data-sv="1">+</button></div></div>
+ <div class="f"><span>Ингредиенты на весь рецепт</span><div id="irs">${rows()}</div><button class="add" data-addi>Ингредиент</button></div>
+ <div id="dt">${tot()}</div>
+ <label class="f"><span>Как готовлю (необязательно)</span><textarea class="in" id="dno" placeholder="Шаги, время, температура…">${esc(D.note)}</textarea></label>
+ <div class="row">${src?'<button class="btn danger" data-del>Удалить</button>':''}<button class="btn pri" data-ok>Сохранить</button></div>`,pn=>{
+  const T=()=>{pn.querySelector('#dt').innerHTML=tot()},Rw=()=>{pn.querySelector('#irs').innerHTML=rows();T()};
+  pn.oninput=e=>{const t=e.target;
+   if(t.id==='dn')D.name=t.value;else if(t.id==='dno')D.note=t.value;
+   else if(t.id==='dsv'){D.servings=Math.max(1,Math.round(num(t.value))||1);T()}
+   else if(t.dataset.k==='a'){D.items[+t.closest('.ir').dataset.j].a=num(t.value);T()}};
+  pn.onchange=e=>{const t=e.target;if(t.dataset.k==='pid'){const i=D.items[+t.closest('.ir').dataset.j],o=prod(i.pid),nw=prod(t.value);if(nw&&(!o||o.unit!==nw.unit))i.a=nw.unit==='pc'?1:100;i.pid=t.value;Rw()}};
+  pn.onclick=e=>{
+   const sv=e.target.closest('[data-sv]');if(sv){D.servings=Math.max(1,(D.servings||1)+ +sv.dataset.sv);pn.querySelector('#dsv').value=D.servings;T();return}
+   const rm=e.target.closest('[data-rm]');if(rm){D.items.splice(+rm.dataset.rm,1);Rw();return}
+   if(e.target.closest('[data-addi]')){D.items.push({pid:'',a:100});Rw();const s=pn.querySelectorAll('#irs select');s[s.length-1]?.focus();return}
+   if(e.target.closest('[data-ok]')){D.name=D.name.trim();if(!D.name){pn.querySelector('#dn').focus();toast('Введи название');return}
+    D.items=D.items.filter(i=>prod(i.pid)&&i.a>0);
+    if(src)Object.assign(src,D);else S.dishes.push(D);commit();closeSheet();toast(src?'Сохранено':'Блюдо добавлено');return}
+   const dl=e.target.closest('[data-del]');
+   if(dl&&sure(dl)){S.dishes=S.dishes.filter(d=>d.id!==id);S.menu.forEach(day=>MEALS.forEach(([k])=>{day[k]=day[k].filter(it=>!(it.t==='d'&&it.r===id))}));commit();closeSheet();toast('Блюдо удалено')}
+  };
+ });
+}
+
+function prodSheet(id){
+ const src=id?prod(id):null;
+ const P=src?{...src}:{id:'p'+uid(),name:'',cat:CATS[0],kcal:'',p:'',f:'',c:'',unit:'g',pw:''};
+ const nf2=(k,l)=>`<label class="f"><span>${l}</span><input class="in" type="number" inputmode="decimal" step="any" min="0" data-n="${k}" value="${P[k]}" placeholder="0"></label>`;
+ const kh=()=>{const k=4*num(P.p)+9*num(P.f)+4*num(P.c);return k?`По БЖУ ≈ ${nf(k)} ккал на 100 г`:'Значения — на 100 г продукта, как на упаковке'};
+ openSheet(src?'Продукт':'Новый продукт',`<label class="f"><span>Название</span><input class="in" id="pn" value="${esc(P.name)}" placeholder="Например: куриное филе" autocomplete="off"></label>
+ <label class="f"><span>Категория</span><select class="in" id="pc">${CATS.map(c=>`<option${c===catOf(P)?' selected':''}>${c}</option>`).join('')}</select></label>
+ <div class="f"><span>Как считаю</span><div class="seg" style="margin:0">${Object.entries({g:'граммы',ml:'миллилитры',pc:'штуки'}).map(([u,l])=>`<button data-u="${u}" class="${P.unit===u?'on':''}">${l}</button>`).join('')}</div></div>
+ <label class="f" id="pwf" style="${P.unit==='pc'?'':'display:none'}"><span>Вес 1 штуки, г</span><input class="in" type="number" inputmode="decimal" data-n="pw" value="${P.pw||''}" placeholder="например 55"></label>
+ <div class="g4">${nf2('kcal','Ккал')}${nf2('p','Белки')}${nf2('f','Жиры')}${nf2('c','Углев.')}</div><p class="hint" id="pkh" style="margin:8px 0 18px">${kh()}</p>
+ <div class="row">${src?'<button class="btn danger" data-del>Удалить</button>':''}<button class="btn pri" data-ok>Сохранить</button></div>`,pn=>{
+  pn.oninput=e=>{const t=e.target;if(t.id==='pn')P.name=t.value;else if(t.dataset.n){P[t.dataset.n]=t.value;pn.querySelector('#pkh').textContent=kh()}};
+  pn.onchange=e=>{if(e.target.id==='pc')P.cat=e.target.value};
+  pn.onclick=e=>{
+   const u=e.target.closest('[data-u]');if(u){P.unit=u.dataset.u;pn.querySelectorAll('[data-u]').forEach(b=>b.classList.toggle('on',b===u));pn.querySelector('#pwf').style.display=P.unit==='pc'?'':'none';return}
+   if(e.target.closest('[data-ok]')){
+    P.name=P.name.trim();if(!P.name){pn.querySelector('#pn').focus();toast('Введи название');return}
+    ['kcal','p','f','c','pw'].forEach(k=>P[k]=num(P[k]));
+    if(P.unit==='pc'&&!(P.pw>0)){pn.querySelector('[data-n=pw]').focus();toast('Укажи вес 1 штуки');return}
+    if(!P.kcal)P.kcal=Math.round(4*P.p+9*P.f+4*P.c);
+    if(src)Object.assign(src,P);else S.products.push(P);commit();closeSheet();toast(src?'Сохранено':'Продукт добавлен');return}
+   const dl=e.target.closest('[data-del]');
+   if(dl&&sure(dl)){S.products=S.products.filter(p=>p.id!==id);S.dishes.forEach(d=>d.items=d.items.filter(i=>i.pid!==id));S.menu.forEach(day=>MEALS.forEach(([k])=>{day[k]=day[k].filter(it=>!(it.t==='p'&&it.r===id))}));delete S.bought[id];commit();closeSheet();toast('Продукт удалён')}
+  };
+ });
+}
+
+/* ---------- действия ---------- */
+function shopText(){
+ const n=needs(),out=['PRIME — покупки на неделю',''];
+ CATS.forEach(c=>{const l=Object.keys(n).filter(id=>!S.bought[id]&&catOf(prod(id))===c);if(l.length){out.push(c.toUpperCase());l.forEach(id=>out.push('— '+prod(id).name+': '+fmtAmt(prod(id),n[id].a,true)));out.push('')}});
+ const ex=S.extras.filter(e=>!e.done);if(ex.length){out.push('ДОПОЛНИТЕЛЬНО');ex.forEach(e=>out.push('— '+e.t))}
+ return out.join('\n').trim();
+}
+async function copyText(s){try{await navigator.clipboard.writeText(s);return true}catch(e){const t=document.createElement('textarea');t.value=s;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}t.remove();return ok}}
+
+const A={
+ tab:d=>{if(d.t===tab){scrollTo({top:0,behavior:'smooth'});return}tab=d.t;try{localStorage.setItem(KEY+'-tab',tab)}catch(e){}render(true);scrollTo(0,0)},
+ day:d=>{cur=+d.i;render()},
+ addItem:d=>pickSheet(d.m),
+ editItem:d=>{const l=S.menu[cur][d.m],it=l[+d.j];if(!it)return;qtySheet({t:it.t,r:it.r,q:it.q,edit:true,onSave:q=>{it.q=q;commit()},onDelete:()=>{l.splice(l.indexOf(it),1);commit();toast('Удалено')}})},
+ copyDay:()=>copySheet(),
+ clearDay:()=>confirmSheet(`Очистить ${DAYS[cur].toLowerCase()}?`,'Все приёмы пищи этого дня будут удалены.','Очистить',()=>{S.menu[cur]=emptyDay();commit()}),
+ newDish:()=>dishSheet(),editDish:d=>dishSheet(d.id),
+ newProd:()=>prodSheet(),editProd:d=>prodSheet(d.id),
+ buy:d=>{if(S.bought[d.id])delete S.bought[d.id];else S.bought[d.id]=true;commit()},
+ exDone:d=>{const e=S.extras.find(x=>x.id===d.id);if(e){e.done=!e.done;commit()}},
+ exDel:d=>{S.extras=S.extras.filter(x=>x.id!==d.id);commit()},
+ copyList:async()=>{toast(await copyText(shopText())?'Список скопирован':'Не удалось скопировать')},
+ resetBuy:()=>{S.bought={};S.extras.forEach(e=>e.done=false);commit();toast('Отметки сброшены')},
+ goal:(d,b)=>{S.profile.goal=+d.v;save();b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))},
+ calc:()=>{const pr=S.profile;if(!(pr.w>0&&pr.h>0&&pr.a>0)){toast('Заполни вес, рост и возраст');return}S.targets=calcTargets(pr);commit();toast(`Цель: ${nf(S.targets.kcal)} ккал`)},
+ export:()=>{const b=new Blob([JSON.stringify(S,null,1)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='prime-pitanie-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);toast('Файл сохранён')},
+ import:()=>$('#imp').click(),
+ clearWeek:()=>confirmSheet('Очистить всю неделю?','Меню всех 7 дней будет удалено. Блюда и продукты останутся.','Очистить',()=>{S.menu=DAYS.map(emptyDay);S.bought={};commit()}),
+ resetAll:()=>confirmSheet('Сбросить всё?','Вернутся стартовые продукты, блюда и меню. Твои изменения удалятся — сначала сделай экспорт, если нужно.','Сбросить',()=>{S=seed();commit()}),
+ close:()=>closeSheet()
+};
+
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const f=A[b.dataset.a];if(f){e.preventDefault();f(b.dataset,b,e)}});
+document.addEventListener('submit',e=>{e.preventDefault();const f=e.target;if(f.dataset.f==='extra'){const v=f.t.value.trim();if(!v)return;S.extras.push({id:uid(),t:v,done:false});commit();const i=document.querySelector('[data-f=extra] input');i&&i.focus()}});
+document.addEventListener('input',e=>{const t=e.target;
+ if(t.dataset.tg){S.targets[t.dataset.tg]=Math.max(0,Math.round(num(t.value)));save();const h=$('#kh');if(h)h.textContent=khint()}
+ else if(t.dataset.pf&&!sh.contains(t)){S.profile[t.dataset.pf]=num(t.value);save()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sh.classList.contains('open'))closeSheet()});
+$('#imp').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const s=JSON.parse(r.result);if(!valid(s))throw 0;S=s;S.extras=S.extras||[];S.bought=S.bought||{};commit();toast('Данные загружены')}catch(_){toast('Это не файл PRIME')}};r.readAsText(f);e.target.value=''});
+
+render(true);
+})();
+</script>
+</body>
+</html>
