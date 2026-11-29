@@ -223,7 +223,7 @@ input[type=number]{-moz-appearance:textfield}
 
 <script>
 (()=>{
-const KEY='prime-food-v1';
+const KEY='prime-food-v2';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,10);
@@ -248,29 +248,7 @@ function calcTargets(pr){
 }
 
 function seed(){
- const P=[
-  ['chk','Куриная грудка',0,113,23.6,1.9,.4],['thigh','Куриное бедро без кожи',0,121,19.7,4.1,0],['turk','Филе индейки',0,115,23,2,0],
-  ['mince','Говяжий фарш 15%',0,215,18,15,0],['beef','Говядина постная',0,158,22,7.5,0],['poll','Минтай',0,72,15.9,.9,0],
-  ['salm','Лосось',0,208,20,13,0],['tuna','Тунец в собственном соку',0,116,26,1,0],
-  ['egg','Яйцо куриное',1,157,12.7,11.5,.7,'pc',55],['cot','Творог 5%',1,121,17.2,5,1.8],['milk','Молоко 2,5%',1,52,2.8,2.5,4.7,'ml'],
-  ['kef','Кефир 1%',1,40,3,1,4,'ml'],['yog','Греческий йогурт 2%',1,66,9,2,4],['chs','Сыр твёрдый',1,360,24,29,0],
-  ['rice','Рис белый (сухой)',2,344,6.7,.7,78.9],['buck','Гречка (сухая)',2,308,12.6,3.3,57.1],['oat','Овсяные хлопья',2,352,12.3,6.1,59.5],
-  ['past','Макароны (сухие)',2,344,11,1.3,71],['bread','Хлеб цельнозерновой',2,247,13,3.4,41],['pot','Картофель',2,77,2,.4,16.3],
-  ['broc','Брокколи',3,34,2.8,.4,7],['cuc','Огурец',3,15,.7,.1,3.6],['tom','Помидор',3,18,.9,.2,3.9],['veg','Овощная смесь (замор.)',3,50,2.5,.3,9],
-  ['ban','Банан',4,89,1.1,.3,22.8,'pc',120],['appl','Яблоко',4,52,.3,.2,13.8,'pc',180],
-  ['oil','Масло оливковое',5,884,0,100,0],['pb','Арахисовая паста',5,588,25,50,20],['nut','Грецкий орех',5,654,15.2,65.2,13.7],
-  ['whey','Протеин сывороточный',6,380,75,5,8],['honey','Мёд',6,304,.3,0,82]
- ];
- const products=P.map(a=>({id:a[0],name:a[1],cat:CATS[a[2]],kcal:a[3],p:a[4],f:a[5],c:a[6],unit:a[7]||'g',pw:a[8]||0}));
- const dishes=[
-  {id:'d1',name:'Курица с рисом и брокколи',servings:4,items:[{pid:'chk',a:800},{pid:'rice',a:320},{pid:'broc',a:400},{pid:'oil',a:20}],note:'Рис отварить. Грудку запечь 25 мин при 200°. Брокколи на пару 5 мин. Разложить на 4 контейнера.'},
-  {id:'d2',name:'Овсянка с бананом',servings:1,items:[{pid:'oat',a:80},{pid:'milk',a:200},{pid:'ban',a:1},{pid:'pb',a:15}],note:''},
-  {id:'d3',name:'Гречка с фаршем',servings:4,items:[{pid:'buck',a:300},{pid:'mince',a:600},{pid:'veg',a:400}],note:''},
-  {id:'d4',name:'Омлет с сыром',servings:1,items:[{pid:'egg',a:4},{pid:'milk',a:50},{pid:'chs',a:20}],note:''}
- ];
- const menu=DAYS.map(()=>({b:[{id:uid(),t:'d',r:'d2',q:1}],l:[{id:uid(),t:'d',r:'d1',q:1}],d:[{id:uid(),t:'d',r:'d3',q:1}],s:[{id:uid(),t:'p',r:'cot',q:200}]}));
- const profile={w:70,h:180,a:19,act:1.55,goal:1.1};
- return {v:1,profile,targets:calcTargets(profile),products,dishes,menu,extras:[],bought:{}};
+ return {v:1,profile:{w:'',h:'',a:'',act:1.55,goal:1.1},targets:{kcal:0,p:0,f:0,c:0},products:[],dishes:[],menu:DAYS.map(emptyDay),extras:[],bought:{}};
 }
 function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(valid(s))return s}catch(e){}return seed()}
 function valid(s){return s&&s.v===1&&Array.isArray(s.products)&&Array.isArray(s.dishes)&&Array.isArray(s.menu)&&s.menu.length===7}
@@ -326,6 +304,7 @@ V.week=()=>{
  const ring=`<div class="ring"><svg viewBox="0 0 118 118" width="100%" height="100%"><circle cx="59" cy="59" r="${R}" stroke="rgba(255,255,255,.1)" stroke-width="8" fill="none"/><circle cx="59" cy="59" r="${R}" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round" stroke-dasharray="${C.toFixed(2)}" stroke-dashoffset="${(C*(1-pct)).toFixed(2)}" style="transition:stroke-dashoffset .6s;filter:drop-shadow(0 0 6px rgba(255,255,255,.45))"/></svg><div class="c"><b>${nf(m.k)}</b><small>из ${nf(tg.kcal)} ккал</small></div></div>`;
  const bar=(l,v,g)=>`<div class="mb"><span>${l}</span><b>${nf(v)} <small>/ ${nf(g)} г</small></b><i><em style="width:${g?Math.min(100,v/g*100):0}%"></em></i></div>`;
  const left=tg.kcal-m.k,pl=tg.p-m.p;
+ const status=tg.kcal?`<p class="status"><span>${left>=0?`Осталось <b>${nf(left)}</b> ккал`:`Перебор <b>${nf(-left)}</b> ккал`}</span><span>${!tg.p?'':pl>0?`белка добрать <b>${nf(pl)} г</b>`:'белок закрыт ✓'}</span></p>`:'';
  const meals=MEALS.map(([k,n])=>{
   const l=S.menu[cur][k],mk=mealMacro(l);
   return `<section class="card meal"><h4>${n}<small>${l.length?nf(mk.k)+' ккал':''}</small></h4>${l.map((it,j)=>itemRow(it,k,j)).join('')||'<p class="empty">Пока пусто</p>'}<button class="add" data-a="addItem" data-m="${k}">Добавить</button></section>`;
@@ -333,7 +312,8 @@ V.week=()=>{
  return `<div class="strip">${strip}</div>
  <section class="card"><div class="dn"><b>${DAYS[cur]}</b><span class="mute">${cur===t?'сегодня':''}</span></div>
  <div class="sum">${ring}<div class="mac">${bar('Белки',m.p,tg.p)}${bar('Жиры',m.f,tg.f)}${bar('Углеводы',m.c,tg.c)}</div></div>
- <p class="status"><span>${left>=0?`Осталось <b>${nf(left)}</b> ккал`:`Перебор <b>${nf(-left)}</b> ккал`}</span><span>${pl>0?`белка добрать <b>${nf(pl)} г</b>`:'белок закрыт ✓'}</span></p></section>
+ ${tg.kcal?'':'<p class="hint">Цели не заданы — укажи их во вкладке «Цели».</p>'}
+ ${status}</section>
  <div class="stack" style="margin-top:10px">${meals}</div>
  <div class="row" style="margin-top:14px"><button class="btn" data-a="copyDay">Скопировать день</button><button class="btn ghost" data-a="clearDay">Очистить день</button></div>`;
 };
@@ -369,7 +349,7 @@ V.prod=()=>`<div class="srch"><input class="in" id="pq" placeholder="Поиск 
 function prodList(){
  const s=pq.trim().toLowerCase(),f=S.products.filter(p=>p.name.toLowerCase().includes(s));
  const g=CATS.map(c=>[c,f.filter(p=>catOf(p)===c)]).filter(x=>x[1].length);
- return g.map(([c,ps])=>`<div class="sh"><h3>${c}</h3><span class="mute">${ps.length}</span></div><section class="card list">${ps.map(p=>`<button class="pr" data-a="editProd" data-id="${p.id}"><span><b>${esc(p.name)}</b><small>Б ${r1(p.p)} · Ж ${r1(p.f)} · У ${r1(p.c)}${p.unit==='pc'?` · 1 шт ≈ ${nf(p.pw)} г`:''}</small></span><span class="k">${nf(p.kcal)} ккал</span></button>`).join('')}</section>`).join('')||'<p class="empty" style="margin-top:16px">Ничего не найдено</p>';
+ return g.map(([c,ps])=>`<div class="sh"><h3>${c}</h3><span class="mute">${ps.length}</span></div><section class="card list">${ps.map(p=>`<button class="pr" data-a="editProd" data-id="${p.id}"><span><b>${esc(p.name)}</b><small>Б ${r1(p.p)} · Ж ${r1(p.f)} · У ${r1(p.c)}${p.unit==='pc'?` · 1 шт ≈ ${nf(p.pw)} г`:''}</small></span><span class="k">${nf(p.kcal)} ккал</span></button>`).join('')}</section>`).join('')||`<p class="empty" style="margin-top:16px">${S.products.length?'Ничего не найдено':'Продуктов пока нет. Нажми «+ Продукт» и внеси КБЖУ с упаковки.'}</p>`;
 }
 
 V.goal=()=>{
@@ -428,7 +408,7 @@ function pickSheet(meal){
   const s=q.trim().toLowerCase();
   if(mode==='d'){const ds=S.dishes.filter(d=>d.name.toLowerCase().includes(s));return ds.map(d=>{const m=dishPortion(d);return `<button class="pr" data-pick="${d.id}"><span><b>${esc(d.name)}</b><small>1 порция · Б ${nf(m.p)} · Ж ${nf(m.f)} · У ${nf(m.c)}</small></span><span class="k">${nf(m.k)} ккал</span></button>`}).join('')||'<p class="empty">Блюд нет. Создай их во вкладке «Готовка».</p>'}
   const ps=S.products.filter(p=>p.name.toLowerCase().includes(s));
-  return ps.map(p=>`<button class="pr" data-pick="${p.id}"><span><b>${esc(p.name)}</b><small>на 100 г · Б ${r1(p.p)} · Ж ${r1(p.f)} · У ${r1(p.c)}</small></span><span class="k">${nf(p.kcal)} ккал</span></button>`).join('')||'<p class="empty">Ничего не найдено</p>';
+  return ps.map(p=>`<button class="pr" data-pick="${p.id}"><span><b>${esc(p.name)}</b><small>на 100 г · Б ${r1(p.p)} · Ж ${r1(p.f)} · У ${r1(p.c)}</small></span><span class="k">${nf(p.kcal)} ккал</span></button>`).join('')||'<p class="empty">'+(S.products.length?'Ничего не найдено':'Продуктов нет. Добавь их во вкладке «Продукты».')+'</p>';
  };
  const mn=MEALS.find(x=>x[0]===meal)[1];
  openSheet(`${mn} · ${DS[cur]}`,`<div class="seg"><button data-mode="d" class="on">Блюда</button><button data-mode="p">Продукты</button></div><input class="in" id="ps" placeholder="Поиск" autocomplete="off" type="search"><div class="pk" id="pk">${list()}</div>`,pn=>{
@@ -562,7 +542,7 @@ const A={
  export:()=>{const b=new Blob([JSON.stringify(S,null,1)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='prime-pitanie-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);toast('Файл сохранён')},
  import:()=>$('#imp').click(),
  clearWeek:()=>confirmSheet('Очистить всю неделю?','Меню всех 7 дней будет удалено. Блюда и продукты останутся.','Очистить',()=>{S.menu=DAYS.map(emptyDay);S.bought={};commit()}),
- resetAll:()=>confirmSheet('Сбросить всё?','Вернутся стартовые продукты, блюда и меню. Твои изменения удалятся — сначала сделай экспорт, если нужно.','Сбросить',()=>{S=seed();commit()}),
+ resetAll:()=>confirmSheet('Сбросить всё?','Удалятся все продукты, блюда, меню, покупки и цели. Сначала сделай экспорт, если нужно.','Сбросить',()=>{S=seed();commit()}),
  close:()=>closeSheet()
 };
 
