@@ -323,6 +323,7 @@ function por(n){
  const a=n%10,b=n%100;
  return n+' '+(a===1&&b!==11?'порция':a>=2&&a<=4&&(b<12||b>14)?'порции':'порций');
 }
+const hasMac=()=>S.dishes.some(d=>d.k>0);
 const macroTiles=m=>[['ккал',m.k],['белки',m.p],['жиры',m.f],['углев.',m.c]].map(([l,v])=>`<div><b>${nf(v)}</b><small>${l}</small></div>`).join('');
 const money=n=>nf(n)+' ₸';
 
@@ -340,26 +341,26 @@ V.week=()=>{
  const status=tg.kcal?`<p class="status"><span>${left>=0?`Осталось <b>${nf(left)}</b> ккал`:`Перебор <b>${nf(-left)}</b> ккал`}</span><span>${!tg.p?'':pl>0?`белка добрать <b>${nf(pl)} г</b>`:'белок закрыт ✓'}</span></p>`:'';
  const meals=MEALS.map(([k,n])=>{
   const l=S.menu[cur][k],mk=mealMacro(l);
-  return `<section class="card meal"><h4>${n}<small>${l.length?nf(mk.k)+' ккал':''}</small></h4>${l.map((it,j)=>itemRow(it,k,j)).join('')||'<p class="empty">Пока пусто</p>'}<button class="add" data-a="addItem" data-m="${k}">Добавить</button></section>`;
+  return `<section class="card meal"><h4>${n}<small>${mk.k>0?nf(mk.k)+' ккал':''}</small></h4>${l.map((it,j)=>itemRow(it,k,j)).join('')||'<p class="empty">Пока пусто</p>'}<button class="add" data-a="addItem" data-m="${k}">Добавить</button></section>`;
  }).join('');
  return `<div class="strip">${strip}</div>
  <section class="card"><div class="dn"><b>${DAYS[cur]}</b><span class="mute">${cur===t?'сегодня':''}</span></div>
- <div class="sum">${ring}<div class="mac">${bar('Белки',m.p,tg.p)}${bar('Жиры',m.f,tg.f)}${bar('Углеводы',m.c,tg.c)}</div></div>
+ ${hasMac()?`<div class="sum">${ring}<div class="mac">${bar('Белки',m.p,tg.p)}${bar('Жиры',m.f,tg.f)}${bar('Углеводы',m.c,tg.c)}</div></div>
  ${tg.kcal?'':'<p class="hint">Цели не заданы — укажи их во вкладке «Цели».</p>'}
- ${status}</section>
+ ${status}`:''}</section>
  <div class="stack" style="margin-top:10px">${meals}</div>
  <div class="row" style="margin-top:14px"><button class="btn" data-a="copyDay">Скопировать день</button><button class="btn ghost" data-a="clearDay">Очистить день</button></div>`;
 };
 function itemRow(it,k,j){
  const d=dish(it.r),m=itemMacro(it);
- return `<button class="it" data-a="editItem" data-m="${k}" data-j="${j}"><span class="nm">${esc(d?d.name:'—')}</span><span class="sb">${por(it.q)} · Б ${nf(m.p)} · Ж ${nf(m.f)} · У ${nf(m.c)}</span><span class="kc">${nf(m.k)}<small>ккал</small></span></button>`;
+ return `<button class="it" data-a="editItem" data-m="${k}" data-j="${j}"><span class="nm">${esc(d?d.name:'—')}</span><span class="sb">${por(it.q)}${m.k>0?` · Б ${nf(m.p)} · Ж ${nf(m.f)} · У ${nf(m.c)}`:''}</span>${m.k>0?`<span class="kc">${nf(m.k)}<small>ккал</small></span>`:''}</button>`;
 }
 
 V.cook=()=>{
  const daysOf=id=>{const s=new Set();S.menu.forEach((d,i)=>MEALS.forEach(([k])=>{if(d[k].some(it=>it.r===id))s.add(i)}));return [...s]};
  const list=S.dishes.map(d=>{
   const ds=daysOf(d.id);
-  return `<button class="card dc" data-a="editDish" data-id="${d.id}"><div class="t"><b>${esc(d.name)}</b><span class="mute">${nf(d.k)} ккал</span></div><div class="tags"><span class="tag">Б ${nf(d.p)}</span><span class="tag">Ж ${nf(d.f)}</span><span class="tag">У ${nf(d.c)}</span>${ds.length?`<span class="tag w">${ds.map(i=>DS[i]).join(' · ')}</span>`:'<span class="tag">не в меню</span>'}</div></button>`;
+  return `<button class="card dc" data-a="editDish" data-id="${d.id}"><div class="t"><b>${esc(d.name)}</b>${d.k>0?`<span class="mute">${nf(d.k)} ккал</span>`:''}</div><div class="tags">${d.k>0?`<span class="tag">Б ${nf(d.p)}</span><span class="tag">Ж ${nf(d.f)}</span><span class="tag">У ${nf(d.c)}</span>`:''}${ds.length?`<span class="tag w">${ds.map(i=>DS[i]).join(' · ')}</span>`:'<span class="tag">не в меню</span>'}</div></button>`;
  }).join('');
  return `<div class="sh" style="margin-top:0"><h3>Что готовлю</h3><button class="btn sm pri" data-a="newDish">+ Блюдо</button></div>
  <div class="stack">${list||'<section class="card"><p class="empty" style="margin:2px 0">Блюд пока нет. Нажми «+ Блюдо»: название, КБЖУ и дни недели, в которые ты его ешь.</p></section>'}</div>`;
@@ -453,7 +454,7 @@ function pickSheet(meal){
  let q='';
  const list=()=>{
   const s=q.trim().toLowerCase(),ds=S.dishes.filter(d=>d.name.toLowerCase().includes(s));
-  return ds.map(d=>`<button class="pr" data-pick="${d.id}"><span><b>${esc(d.name)}</b><small>Б ${nf(d.p)} · Ж ${nf(d.f)} · У ${nf(d.c)}</small></span><span class="k">${nf(d.k)} ккал</span></button>`).join('')||`<p class="empty">${S.dishes.length?'Ничего не найдено':'Блюд пока нет — создай первое.'}</p>`;
+  return ds.map(d=>`<button class="pr" data-pick="${d.id}"><span><b>${esc(d.name)}</b>${d.k>0?`<small>Б ${nf(d.p)} · Ж ${nf(d.f)} · У ${nf(d.c)}</small>`:''}</span>${d.k>0?`<span class="k">${nf(d.k)} ккал</span>`:''}</button>`).join('')||`<p class="empty">${S.dishes.length?'Ничего не найдено':'Блюд пока нет — создай первое.'}</p>`;
  };
  const mn=MEALS.find(x=>x[0]===meal)[1];
  openSheet(`${mn} · ${DS[cur]}`,`${S.dishes.length>6?'<input class="in" id="ps" placeholder="Поиск" autocomplete="off" type="search">':''}<div class="pk" id="pk">${list()}</div><button class="btn wide ghost" style="margin-top:12px" data-new>+ Новое блюдо</button>`,pn=>{
@@ -472,9 +473,9 @@ function qtySheet(o){
  openSheet(esc(d.name),`<p class="hint" style="margin:-8px 0 10px">Сколько порций</p>
  <div class="step"><button data-s="-1" aria-label="Меньше">−</button><div class="v"><input id="qv" type="number" inputmode="decimal" step="any" min="0" value="${o.q}"><span class="u">порц.</span></div><button data-s="1" aria-label="Больше">+</button></div>
  <div class="quick">${quick.map(v=>`<button data-qv="${v}">${r1(v)}</button>`).join('')}</div>
- <div class="prev" id="pv">${macroTiles(scale(d,o.q))}</div>
+ ${d.k>0?`<div class="prev" id="pv">${macroTiles(scale(d,o.q))}</div>`:''}
  <div class="row">${o.edit?'<button class="btn danger" data-del>Убрать</button>':''}<button class="btn pri" data-ok>${o.edit?'Сохранить':'Добавить'}</button></div>`,pn=>{
-  const inp=pn.querySelector('#qv'),upd=()=>{pn.querySelector('#pv').innerHTML=macroTiles(scale(d,num(inp.value)))};
+  const inp=pn.querySelector('#qv'),upd=()=>{const pv=pn.querySelector('#pv');if(pv)pv.innerHTML=macroTiles(scale(d,num(inp.value)))};
   inp.oninput=upd;
   pn.onclick=e=>{
    const s=e.target.closest('[data-s]');if(s){inp.value=Math.max(0,Math.round((num(inp.value)+.5*+s.dataset.s)*100)/100);upd();return}
@@ -496,7 +497,7 @@ function copySheet(){
  });
 }
 
-// Блюдо = название + КБЖУ + дни недели (+ приём пищи, куда оно встаёт в этих днях)
+// Блюдо = название + дни недели (+ приём пищи, куда оно встаёт в этих днях)
 function dishSheet(id){
  const src=id?dish(id):null;
  const D=src?{id:src.id,name:src.name,k:src.k||'',p:src.p||'',f:src.f||'',c:src.c||''}:{id:uid(),name:'',k:'',p:'',f:'',c:''};
@@ -506,11 +507,10 @@ function dishSheet(id){
  const kh=()=>{const k=4*num(D.p)+9*num(D.f)+4*num(D.c);return k?`По БЖУ ≈ ${nf(k)} ккал`:'КБЖУ на одну порцию'};
  const dayBtns=()=>DS.map((d,i)=>`<button data-d="${i}" class="${days.has(i)?'on':''}">${d}</button>`).join('');
  openSheet(src?'Блюдо':'Новое блюдо',`<label class="f"><span>Название</span><input class="in" id="dn" value="${esc(D.name)}" placeholder="Например: курица с рисом" autocomplete="off"></label>
- <div class="g4">${nfld('k','Ккал')}${nfld('p','Белки')}${nfld('f','Жиры')}${nfld('c','Углев.')}</div><p class="hint" id="dkh" style="margin:8px 0 16px">${kh()}</p>
- <div class="f"><span>В какие дни ем</span><div class="dw" id="dw">${dayBtns()}</div><button class="btn sm ghost" data-all style="margin-top:10px">Все дни</button></div>
+  <div class="f"><span>В какие дни ем</span><div class="dw" id="dw">${dayBtns()}</div><button class="btn sm ghost" data-all style="margin-top:10px">Все дни</button></div>
  <div class="f"><span>Приём пищи</span><div class="seg s4" style="margin:0">${MEALS.map(([k])=>`<button data-m="${k}" class="${k===meal?'on':''}">${MSHORT[k]}</button>`).join('')}</div></div>
  <div class="row">${src?'<button class="btn danger" data-del>Удалить</button>':''}<button class="btn pri" data-ok>Сохранить</button></div>`,pn=>{
-  pn.oninput=e=>{const t=e.target;if(t.id==='dn')D.name=t.value;else if(t.dataset.n){D[t.dataset.n]=t.value;pn.querySelector('#dkh').textContent=kh()}};
+  pn.oninput=e=>{const t=e.target;if(t.id==='dn')D.name=t.value;};
   pn.onclick=e=>{
    const b=e.target.closest('[data-d]');if(b){const i=+b.dataset.d;if(days.has(i))days.delete(i);else days.add(i);b.classList.toggle('on',days.has(i));return}
    if(e.target.closest('[data-all]')){const all=days.size===7;days.clear();if(!all)DS.forEach((_,i)=>days.add(i));pn.querySelector('#dw').innerHTML=dayBtns();return}
@@ -518,8 +518,6 @@ function dishSheet(id){
    if(e.target.closest('[data-ok]')){
     D.name=D.name.trim();if(!D.name){pn.querySelector('#dn').focus();toast('Введи название');return}
     ['k','p','f','c'].forEach(x=>D[x]=num(D[x]));
-    if(!D.k)D.k=Math.round(4*D.p+9*D.f+4*D.c);
-    if(!(D.k>0)){toast('Укажи калории или БЖУ');return}
     if(src)Object.assign(src,D);else S.dishes.push(D);
     // дни: убрать из снятых, добавить в новые
     S.menu.forEach((dd,i)=>{if(!days.has(i))MEALS.forEach(([k])=>{dd[k]=dd[k].filter(it=>it.r!==D.id)})});
